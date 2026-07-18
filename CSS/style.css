@@ -1,0 +1,480 @@
+/* Variables de couleur */
+:root {
+  --orange: #F47920;
+  --orange-dark: #D96210;
+  --orange-light: #FFF4E8;
+  --orange-soft: #FFE7CF;
+
+  --text-dark: #1C1917;
+  --text-grey: #6B6B6B;
+
+  --white: #FFFFFF;
+  --bg-page: #FAF7F4;
+
+  --shadow-soft: 0 4px 16px rgba(244, 121, 32, 0.10);
+  --shadow-strong: 0 10px 30px rgba(244, 121, 32, 0.25);
+
+  --radius: 16px;
+}
+
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-dark);
+  direction: ltr;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Bandeau du haut */
+.top-bar {
+  background-color: var(--white);
+  padding: 10px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 3px solid var(--orange);
+  box-shadow: var(--shadow-soft);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  flex-shrink: 0;
+}
+
+.logo-section {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.logo {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.brand-name {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+.brand-sub {
+  font-size: 12px;
+  color: var(--text-grey);
+}
+
+.right-section {
+  display: flex;
+  gap: 12px;
+}
+
+/* Pastille arrondie utilisée pour la date et le statut ouvert/fermé */
+.info-pill {
+  background-color: var(--orange-light);
+  color: var(--orange-dark);
+  padding: 8px 16px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.status-open {
+  background-color: #E8F8EE;
+  color: #1F8A47;
+}
+
+/* Contenu principal */
+.container {
+  max-width: 1000px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 12px 20px;
+  flex: 1; /* pousse le footer en bas de page */
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.welcome-box {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+/* Badge arrondi au-dessus du titre */
+.welcome-badge {
+  display: inline-block;
+  background-color: var(--orange-light);
+  color: var(--orange-dark);
+  padding: 5px 14px;
+  border-radius: 30px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.welcome-box h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.25;
+  margin-bottom: 6px;
+}
+
+.welcome-box h1 em {
+  font-style: italic;
+  font-weight: 700;
+  color: var(--orange);
+}
+
+.welcome-box p {
+  font-size: 13px;
+  color: var(--text-grey);
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* Cartes de services */
+.cards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr; /* 3 colonnes sur desktop */
+  gap: 10px;
+}
+
+/* Tablettes : 2 colonnes */
+@media (max-width: 900px) {
+  .cards-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.service-card {
+  background-color: var(--white);
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  padding: 11px 12px;
+  cursor: pointer;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.service-card:hover {
+  border-color: var(--orange);
+  box-shadow: var(--shadow-strong);
+  transform: translateY(-6px);
+}
+
+/* Cercle derrière chaque icône de service */
+.service-icon {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+  border-radius: 50%;
+  box-shadow: var(--shadow-soft);
+}
+
+.service-title {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.service-desc {
+  font-size: 11px;
+  color: var(--text-grey);
+  line-height: 1.35;
+  margin-bottom: 8px;
+}
+
+.service-wait {
+  display: inline-block;
+  background-color: var(--orange-soft);
+  color: var(--orange-dark);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Popup du ticket */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(28, 25, 23, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-box {
+  background-color: var(--white);
+  border-radius: var(--radius);
+  width: 90%;
+  max-width: 400px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  animation: popIn 0.2s ease;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.92); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+
+.modal-header {
+  background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+  color: var(--white);
+  padding: 22px;
+  text-align: center;
+}
+
+.modal-header h3 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.modal-body {
+  padding: 26px 22px;
+  text-align: center;
+}
+
+.ticket-label {
+  color: var(--text-grey);
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.ticket-big {
+  font-size: 64px;
+  font-weight: 800;
+  color: var(--orange);
+  letter-spacing: 2px;
+  margin: 6px 0 22px;
+}
+
+.info-box {
+  background-color: var(--orange-light);
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 13px;
+  border-bottom: 1px solid var(--orange-soft);
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-row span:last-child {
+  font-weight: 700;
+}
+
+/* Boutons */
+.btn {
+  width: 100%;
+  padding: 13px;
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-print {
+  background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+  color: var(--white);
+}
+
+.btn-close {
+  background-color: var(--orange-light);
+  color: var(--text-dark);
+}
+
+.btn-close:hover {
+  background-color: var(--orange-soft);
+}
+
+/* Pied de page */
+.site-footer {
+  background-color: var(--white);
+  border-top: 3px solid var(--orange);
+  text-align: center;
+  padding: 16px 20px;
+  flex-shrink: 0;
+}
+
+.footer-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.footer-logo {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.footer-brand {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+.footer-sub {
+  font-size: 12px;
+  color: var(--text-grey);
+}
+
+.footer-copy {
+  font-size: 10px;
+  color: #A69A8F;
+  margin-top: 2px;
+}
+
+/* Responsive (mobile) */
+@media (max-width: 768px) {
+  .top-bar {
+    padding: 6px 16px;
+    gap: 6px;
+  }
+
+  .logo {
+    width: 34px;
+    height: 34px;
+  }
+
+  .brand-name {
+    font-size: 15px;
+  }
+
+  .brand-sub {
+    font-size: 10px;
+  }
+
+  .info-pill {
+    padding: 4px 10px;
+    font-size: 11px;
+  }
+
+  .container {
+    padding: 6px 12px;
+  }
+
+  .welcome-box {
+    margin-bottom: 8px;
+  }
+
+  .welcome-badge {
+    font-size: 9px;
+    padding: 4px 10px;
+    margin-bottom: 6px;
+  }
+
+  .welcome-box h1 {
+    font-size: 17px;
+    margin-bottom: 4px;
+  }
+
+  .welcome-box p {
+    font-size: 11px;
+  }
+
+  .cards-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .service-card {
+    padding: 8px 6px;
+  }
+
+  .service-icon {
+    width: 30px;
+    height: 30px;
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+
+  .service-title {
+    font-size: 11px;
+  }
+
+  .service-desc {
+    font-size: 9px;
+    margin-bottom: 5px;
+    line-height: 1.2;
+  }
+
+  .service-wait {
+    font-size: 9px;
+    padding: 3px 8px;
+  }
+
+  .footer-logo {
+    width: 20px;
+    height: 20px;
+  }
+
+  .footer-brand {
+    font-size: 11px;
+  }
+
+  .footer-sub {
+    font-size: 10px;
+  }
+
+  .footer-copy {
+    font-size: 8px;
+  }
+
+  .ticket-big {
+    font-size: 50px;
+  }
+}
